@@ -82,4 +82,24 @@ public class Lista {
         }
         return false;
     }
+
+    public void limparLista(){
+        inicio = null;
+        aux = null;
+        atual = null;
+    }
+
+    public void atualizarLista(float p) {
+        No e = inicio;
+
+        while (e != null) {
+            Produto prod = e.getProduto();
+
+            double novoPreco = prod.getPreco() + (prod.getPreco() * p / 100);
+            prod.setPreco(novoPreco);
+
+            e = e.getProx();
+        }
+    }
+
 }

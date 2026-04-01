@@ -38,12 +38,15 @@ public class Main {
 
         System.out.println("\n Remover nó da lista");
 
-        if(lista.remover(5)){
+        if(lista.remover(2)){
             lista.exibir();
         } else{
             System.out.println("\n Não Achou o ID Pesquisado");
         }
         System.out.println("\n Remoção Concluida");
-    }
 
+        System.out.println("\n ----- Atualizando preço da Lista ------");
+        lista.atualizarLista(10);
+        lista.exibir();
+    }
 }
