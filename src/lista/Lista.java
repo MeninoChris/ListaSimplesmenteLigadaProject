@@ -12,7 +12,7 @@ public class Lista {
     public void inserir(Produto produto) {
         // Quando a lista estiver vazia
         if(inicio == null){
-            inicio=new No(produto, aux);
+            inicio=new No(produto, null);
             aux=inicio;
         } else { // Quando a lista não estiver vazia
             atual = new No(produto, null);
@@ -48,6 +48,37 @@ public class Lista {
                 return true;
             }
             e = e.getProx();
+        }
+        return false;
+    }
+
+    public boolean remover(int id){
+        // Pesquisar
+        No remov = inicio, anterior = inicio;
+        while(remov != null){
+
+            if(id == remov.getProduto().getId()){
+                break;
+            }
+            anterior = remov;
+            remov = remov.getProx();
+        }
+
+        if(remov != null){
+            // Remover o nó da lista
+            if(remov == inicio){ // 1° Caso - Remoção do primeiro nó
+                inicio = remov.getProx();
+                remov.setProx(null);
+            } else if(remov==atual){ // 2° Caso - Remoção do ultimo nó
+                atual = anterior;
+                aux = anterior;
+                anterior.setProx(null);
+            } else { // 3° Caso - Remoção de um nó qualquer
+                anterior.setProx(remov.getProx());
+                remov.setProx(null);
+            }
+
+            return true;
         }
         return false;
     }

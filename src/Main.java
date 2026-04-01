@@ -34,6 +34,16 @@ public class Main {
 
         System.out.println("\nLista atualizada:");
         lista.exibir();
+
+
+        System.out.println("\n Remover nó da lista");
+
+        if(lista.remover(5)){
+            lista.exibir();
+        } else{
+            System.out.println("\n Não Achou o ID Pesquisado");
+        }
+        System.out.println("\n Remoção Concluida");
     }
 
 }
